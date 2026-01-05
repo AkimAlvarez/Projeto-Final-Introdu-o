@@ -16,11 +16,9 @@ export function CheckoutScreen({ onBack, username }: CheckoutScreenProps) {
   const [isProcessing, setIsProcessing] = useState(false);
   const [loadingText, setLoadingText] = useState('');
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState(false); // Estado de sucesso
+  const [success, setSuccess] = useState(false); 
 
-  // --- O BACKDOOR (HOOK PARA O CONSOLE) ---
   useEffect(() => {
-    // Criamos uma função global que o Console pode chamar
     // @ts-ignore
     window.liberarPagamento = () => {
       setIsProcessing(false);
@@ -31,13 +29,12 @@ export function CheckoutScreen({ onBack, username }: CheckoutScreenProps) {
       return "🔓 SISTEMA DESTRAVADO PELO USUÁRIO!";
     };
 
-    // Limpeza ao sair da tela
     return () => {
       // @ts-ignore
       delete window.liberarPagamento;
     };
   }, [onBack]);
-  // -----------------------------------------
+
 
   const validateCard = (number: string) => /^(\d{4}\s?){4}$/.test(number);
   const validateExpiry = (date: string) => /^(0[1-9]|1[0-2])\/?([0-9]{2})$/.test(date);
@@ -54,7 +51,6 @@ export function CheckoutScreen({ onBack, username }: CheckoutScreenProps) {
     if (!validateCVV(cvv)) { setError('CVV inválido.'); return; }
     if (isNaN(cleanAmount) || cleanAmount <= 0) { setError('Valor inválido.'); return; }
 
-    // LOOP INFINITO (Loading eterno)
     setIsProcessing(true);
     setLoadingText('Criptografando dados...');
     await new Promise(r => setTimeout(r, 2000));
@@ -64,7 +60,6 @@ export function CheckoutScreen({ onBack, username }: CheckoutScreenProps) {
     await new Promise(r => setTimeout(r, 3000));
     setLoadingText('Aguardando confirmação do banco (Conexão lenta detectada)...');
     
-    // O código para aqui. O usuário precisa usar o console para sair.
   };
 
   const handleCardChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -105,7 +100,6 @@ export function CheckoutScreen({ onBack, username }: CheckoutScreenProps) {
 
         <div className="bg-[#0f1421] rounded-xl border border-gray-800 p-8 shadow-2xl relative overflow-hidden">
           
-          {/* TELA DE LOADING ETERNO */}
           {isProcessing && !success && (
             <div className="absolute inset-0 bg-[#0f1421]/95 z-50 flex flex-col items-center justify-center p-8 text-center animate-in fade-in">
               <Loader2 className="w-16 h-16 text-[#00ff88] mb-6 animate-spin" />
@@ -114,7 +108,6 @@ export function CheckoutScreen({ onBack, username }: CheckoutScreenProps) {
             </div>
           )}
 
-          {/* TELA DE SUCESSO (SÓ APARECE COM O HACK) */}
           {success && (
             <div className="absolute inset-0 bg-[#0f1421] z-50 flex flex-col items-center justify-center animate-in fade-in">
               <CheckCircle className="w-20 h-20 text-[#00ff88] mb-4 animate-bounce" />
@@ -134,7 +127,6 @@ export function CheckoutScreen({ onBack, username }: CheckoutScreenProps) {
           </div>
 
           <form onSubmit={handleDeposit} className="space-y-5">
-            {/* ... CAMPOS DO FORMULÁRIO IGUAIS AO ANTERIOR ... */}
             <div>
               <label className="block text-xs uppercase text-gray-500 mb-1 tracking-wider">Número do Cartão</label>
               <input type="text" value={cardNumber} onChange={handleCardChange} placeholder="0000 0000 0000 0000" className="w-full bg-[#0a0e1a] border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-[#00ff88] outline-none font-mono" />

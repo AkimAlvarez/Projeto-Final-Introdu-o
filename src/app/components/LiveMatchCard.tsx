@@ -14,7 +14,6 @@ interface Match {
   live: boolean;
 }
 
-// Atualizamos a interface para aceitar as props que vêm do page.tsx
 interface LiveMatchCardProps {
   match: Match;
   userBalance: number;
@@ -23,9 +22,8 @@ interface LiveMatchCardProps {
 
 export function LiveMatchCard({ match, userBalance, onPlaceBet }: LiveMatchCardProps) {
   
-  // Função auxiliar para capturar o clique e pedir o valor
   const handleBetClick = (type: 'home' | 'draw' | 'away', odds: number) => {
-    // Usamos um prompt simples do navegador para facilitar
+
     const amountStr = window.prompt(
       `Apostar em ${type === 'home' ? match.homeTeam : type === 'away' ? match.awayTeam : 'Empate'}\n` +
       `Odds: ${odds}\n` +
@@ -46,7 +44,6 @@ export function LiveMatchCard({ match, userBalance, onPlaceBet }: LiveMatchCardP
         return;
       }
 
-      // Chama a função do pai para processar a aposta
       onPlaceBet(match.id, type, odds, amount);
     }
   };
@@ -93,7 +90,7 @@ export function LiveMatchCard({ match, userBalance, onPlaceBet }: LiveMatchCardP
       </div>
 
       <div className="p-4 grid grid-cols-3 gap-2">
-        {/* Botão CASA */}
+
         <button 
           onClick={() => handleBetClick('home', match.homeOdds)}
           className="group/btn p-3 bg-[#0a0e1a] hover:bg-gradient-to-br hover:from-[#00ff88]/20 hover:to-transparent border border-gray-800 hover:border-[#00ff88] rounded-lg transition-all"
@@ -102,7 +99,7 @@ export function LiveMatchCard({ match, userBalance, onPlaceBet }: LiveMatchCardP
           <p className="text-white group-hover/btn:text-[#00ff88]">{match.homeOdds.toFixed(2)}</p>
         </button>
 
-        {/* Botão EMPATE */}
+
         <button 
           onClick={() => handleBetClick('draw', match.drawOdds)}
           className="group/btn p-3 bg-[#0a0e1a] hover:bg-gradient-to-br hover:from-[#ffd700]/20 hover:to-transparent border border-gray-800 hover:border-[#ffd700] rounded-lg transition-all"
@@ -111,7 +108,7 @@ export function LiveMatchCard({ match, userBalance, onPlaceBet }: LiveMatchCardP
           <p className="text-white group-hover/btn:text-[#ffd700]">{match.drawOdds.toFixed(2)}</p>
         </button>
 
-        {/* Botão FORA */}
+
         <button 
           onClick={() => handleBetClick('away', match.awayOdds)}
           className="group/btn p-3 bg-[#0a0e1a] hover:bg-gradient-to-br hover:from-[#00ff88]/20 hover:to-transparent border border-gray-800 hover:border-[#00ff88] rounded-lg transition-all"

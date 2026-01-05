@@ -1,7 +1,7 @@
 "use client"
 import { useState } from 'react';
 import { Trophy, Eye, EyeOff, Lock, User, AlertCircle } from 'lucide-react';
-// REMOVIDO: import { projectId, publicAnonKey } ...
+
 
 interface LoginScreenProps {
   onLogin: (username: string) => void;
@@ -16,7 +16,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
   const [showRegister, setShowRegister] = useState(false);
   const [exploitDetected, setExploitDetected] = useState(false);
 
-  // Register states
+  
   const [registerEmail, setRegisterEmail] = useState('');
   const [registerUsername, setRegisterUsername] = useState('');
   const [registerPassword, setRegisterPassword] = useState('');
@@ -29,7 +29,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
     setExploitDetected(false);
 
     try {
-      // CORREÇÃO: Usando a API local (/api/...)
+      
       const response = await fetch(
         '/api/make-server-1f4b8228/auth/login',
         {
@@ -45,21 +45,16 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
 
       if (data.success) {
         if (data.exploited) {
-          // SQLi detectado - mostra mensagem educacional
           setExploitDetected(true);
           setErrorMessage(data.message);
           setTimeout(() => {
             onLogin(data.user.username);
           }, 2000);
         } else {
-          // Login normal bem-sucedido
           onLogin(data.user.username);
         }
       } else {
-        // VULNERÁVEL A XSS: Reflete o input do usuário sem sanitização
         const errorMsg = data.error || 'Erro ao fazer login';
-        
-        // Se contém tags HTML (tentativa de XSS), reflete diretamente na mensagem
         if (username.includes('<') || username.includes('>')) {
           setErrorMessage(`Erro de login para usuário: ${username}<br><small>Mensagem: ${errorMsg}</small>`);
         } else {
@@ -80,7 +75,6 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
     setErrorMessage('');
 
     try {
-      // CORREÇÃO: Usando a API local (/api/...)
       const response = await fetch(
         '/api/make-server-1f4b8228/auth/register',
         {
@@ -100,7 +94,6 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
       const data = await response.json();
 
       if (data.success) {
-        // Registro bem-sucedido, faz login automaticamente
         onLogin(data.user.username);
       } else {
         setErrorMessage(data.error || 'Erro ao cadastrar usuário');
@@ -116,14 +109,11 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
   if (showRegister) {
     return (
       <div className="min-h-screen bg-[#0a0e1a] flex items-center justify-center p-4">
-        {/* Background Effects */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#00ff88]/5 rounded-full blur-3xl"></div>
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#ffd700]/5 rounded-full blur-3xl"></div>
         
-        {/* Register Card */}
         <div className="relative z-10 w-full max-w-md">
           <div className="bg-[#0f1421] rounded-2xl border border-gray-800 p-8 shadow-2xl">
-            {/* Logo */}
             <div className="flex items-center justify-center gap-3 mb-8">
               <div className="w-12 h-12 bg-gradient-to-br from-[#00ff88] to-[#00cc6a] rounded-xl flex items-center justify-center">
                 <Trophy className="w-7 h-7 text-[#0a0e1a]" />
@@ -134,13 +124,11 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               </div>
             </div>
 
-            {/* Title */}
             <div className="text-center mb-8">
               <h2 className="text-2xl mb-2">Criar Nova Conta</h2>
               <p className="text-gray-400 text-sm">Cadastre-se para começar a apostar</p>
             </div>
 
-            {/* Register Form */}
             <form onSubmit={handleRegister} className="space-y-4">
               <div>
                 <label className="block text-sm text-gray-300 mb-2">Nome de Exibição</label>
@@ -205,7 +193,6 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               </button>
             </form>
 
-            {/* Back to Login */}
             <div className="mt-6 text-center">
               <p className="text-gray-400 text-sm">
                 Já tem uma conta?{' '}
@@ -225,14 +212,13 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
 
   return (
     <div className="min-h-screen bg-[#0a0e1a] flex items-center justify-center p-4">
-      {/* Background Effects */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#00ff88]/5 rounded-full blur-3xl"></div>
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#ffd700]/5 rounded-full blur-3xl"></div>
       
-      {/* Login Card */}
+      
       <div className="relative z-10 w-full max-w-md">
         <div className="bg-[#0f1421] rounded-2xl border border-gray-800 p-8 shadow-2xl">
-          {/* Logo */}
+          
           <div className="flex items-center justify-center gap-3 mb-8">
             <div className="w-12 h-12 bg-gradient-to-br from-[#00ff88] to-[#00cc6a] rounded-xl flex items-center justify-center">
               <Trophy className="w-7 h-7 text-[#0a0e1a]" />
@@ -243,15 +229,15 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
             </div>
           </div>
 
-          {/* Title */}
+          
           <div className="text-center mb-8">
             <h2 className="text-2xl mb-2">Acesse sua Conta</h2>
             <p className="text-gray-400 text-sm">Entre para continuar apostando</p>
           </div>
 
-          {/* Login Form */}
+        
           <form onSubmit={handleLogin} className="space-y-4">
-            {/* Username Input */}
+            
             <div>
               <label className="block text-sm text-gray-300 mb-2">
                 Usuário ou E-mail
@@ -268,7 +254,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               </div>
             </div>
 
-            {/* Password Input */}
+
             <div>
               <label className="block text-sm text-gray-300 mb-2">
                 Senha
@@ -292,7 +278,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               </div>
             </div>
 
-            {/* Error Message - VULNERÁVEL A XSS */}
+
             {errorMessage && (
               <div className={`border rounded-lg p-4 min-h-[60px] flex items-start gap-3 ${
                 exploitDetected 
@@ -304,7 +290,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
                 ) : (
                   <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
                 )}
-                {/* DANGER: Renderiza HTML do erro (username refletido) */}
+
                 <p 
                   className={`text-sm flex-1 ${exploitDetected ? 'text-yellow-400' : 'text-red-400'}`}
                   dangerouslySetInnerHTML={{ __html: errorMessage }}
@@ -312,7 +298,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               </div>
             )}
 
-            {/* Login Button */}
+
             <button
               type="submit"
               disabled={isLoading}
@@ -322,7 +308,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
             </button>
           </form>
 
-          {/* Sign Up Link */}
+
           <div className="mt-6 text-center">
             <p className="text-gray-400 text-sm">
               Não tem uma conta?{' '}
@@ -337,14 +323,14 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
           </div>
         </div>
 
-        {/* Security Notice */}
+
         <div className="mt-6 text-center">
           <p className="text-xs text-gray-500">
             🔒 Conexão segura e criptografada
           </p>
         </div>
 
-        {/* Demo Users Info */}
+
         <div className="mt-4 bg-[#0f1421] rounded-lg border border-gray-800 p-4">
           <p className="text-xs text-gray-400 text-center mb-3">💡 <strong>DEMONSTRAÇÃO DE VULNERABILIDADES</strong></p>
           <div className="text-xs text-gray-500 space-y-2">
@@ -357,7 +343,6 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
             <div className="bg-[#0a0e1a] p-2 rounded border border-gray-800">
               <p className="text-yellow-400 mb-1">⚠️ XSS (Cross-Site Scripting):</p>
               <p className="mb-1">• Usuário: <code className="text-yellow-400 bg-black/50 px-2 py-0.5 rounded">&lt;img src=x onerror=alert('XSS')&gt;</code></p>
-              <p className="mb-1">• Ou: <code className="text-yellow-400 bg-black/50 px-2 py-0.5 rounded">&lt;script&gt;alert(document.cookie)&lt;/script&gt;</code></p>
               <p className="text-gray-600 text-[10px]">Injeção de código JavaScript</p>
             </div>
             <div className="bg-[#0a0e1a] p-2 rounded border border-gray-800">

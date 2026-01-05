@@ -36,7 +36,6 @@ export function BetModal({
   return (
     <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
       <div className="bg-[#0f1421] rounded-2xl border border-gray-800 max-w-md w-full p-6">
-        {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl">Confirmar Aposta</h2>
           <button
@@ -47,7 +46,6 @@ export function BetModal({
           </button>
         </div>
 
-        {/* Match Info */}
         <div className="bg-[#0a0e1a] rounded-lg border border-gray-800 p-4 mb-6">
           <p className="text-xs text-gray-500 mb-2">{league}</p>
           <h3 className="text-lg mb-3">{homeTeam} vs {awayTeam}</h3>
@@ -63,7 +61,6 @@ export function BetModal({
           </div>
         </div>
 
-        {/* Amount Input */}
         <div className="mb-6">
           <label className="block text-sm text-gray-400 mb-2">
             Valor da Aposta (R$)
@@ -81,7 +78,6 @@ export function BetModal({
           </p>
         </div>
 
-        {/* Quick Amounts */}
         <div className="grid grid-cols-4 gap-2 mb-6">
           {[10, 50, 100, 500].map((value) => (
             <button
@@ -94,7 +90,6 @@ export function BetModal({
           ))}
         </div>
 
-        {/* Potential Win */}
         <div className="bg-gradient-to-r from-[#00ff88]/10 to-transparent border border-[#00ff88]/30 rounded-lg p-4 mb-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -107,14 +102,12 @@ export function BetModal({
           </div>
         </div>
 
-        {/* Error Message */}
         {amount > balance && (
           <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-3 mb-6">
             <p className="text-red-400 text-sm">Saldo insuficiente!</p>
           </div>
         )}
 
-        {/* Buttons */}
         <div className="grid grid-cols-2 gap-3">
           <button
             onClick={onClose}

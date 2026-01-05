@@ -1,7 +1,6 @@
 "use client"
 import { useState, useEffect } from 'react';
 import { ArrowLeft, Settings, Bell, Globe, DollarSign, Shield, Save, CheckCircle, AlertCircle } from 'lucide-react';
-// REMOVIDO: import { projectId, publicAnonKey } ... (Não precisamos mais disso)
 
 interface SettingsScreenProps {
   username: string;
@@ -73,7 +72,6 @@ export function SettingsScreen({ username, onBack }: SettingsScreenProps) {
 
   const fetchSettings = async () => {
     try {
-      // CORREÇÃO: Usando a API local
       const response = await fetch(
         `/api/make-server-1f4b8228/settings/${username}`,
         {
@@ -100,7 +98,6 @@ export function SettingsScreen({ username, onBack }: SettingsScreenProps) {
     setSaveMessage(null);
 
     try {
-      // CORREÇÃO: Usando a API local e removendo Authorization header
       const response = await fetch(
         `/api/make-server-1f4b8228/settings/${username}`,
         {
@@ -160,7 +157,6 @@ export function SettingsScreen({ username, onBack }: SettingsScreenProps) {
           Voltar ao Dashboard
         </button>
 
-        {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
             <div className="flex items-center gap-3 mb-2">
@@ -171,7 +167,6 @@ export function SettingsScreen({ username, onBack }: SettingsScreenProps) {
           </div>
         </div>
 
-        {/* Save Message */}
         {saveMessage && (
           <div className={`mb-6 p-4 rounded-lg border flex items-center gap-3 ${
             saveMessage.type === 'success'
@@ -190,7 +185,6 @@ export function SettingsScreen({ username, onBack }: SettingsScreenProps) {
         )}
 
         <div className="space-y-6">
-          {/* Notifications Section */}
           <div className="bg-[#0f1421] rounded-xl border border-gray-800 p-6">
             <div className="flex items-center gap-3 mb-6">
               <Bell className="w-6 h-6 text-[#00ff88]" />
@@ -285,7 +279,6 @@ export function SettingsScreen({ username, onBack }: SettingsScreenProps) {
             </div>
           </div>
 
-          {/* Privacy Section */}
           <div className="bg-[#0f1421] rounded-xl border border-gray-800 p-6">
             <div className="flex items-center gap-3 mb-6">
               <Shield className="w-6 h-6 text-[#00ff88]" />
@@ -346,7 +339,6 @@ export function SettingsScreen({ username, onBack }: SettingsScreenProps) {
             </div>
           </div>
 
-          {/* Preferences Section */}
           <div className="bg-[#0f1421] rounded-xl border border-gray-800 p-6">
             <div className="flex items-center gap-3 mb-6">
               <Globe className="w-6 h-6 text-[#00ff88]" />
@@ -408,7 +400,6 @@ export function SettingsScreen({ username, onBack }: SettingsScreenProps) {
             </div>
           </div>
 
-          {/* Betting Limits Section */}
           <div className="bg-[#0f1421] rounded-xl border border-gray-800 p-6">
             <div className="flex items-center gap-3 mb-6">
               <DollarSign className="w-6 h-6 text-[#00ff88]" />
@@ -454,7 +445,6 @@ export function SettingsScreen({ username, onBack }: SettingsScreenProps) {
             </div>
           </div>
 
-          {/* Save Button */}
           <button
             onClick={handleSave}
             disabled={isSaving}

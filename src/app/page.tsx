@@ -12,16 +12,23 @@ import { Header } from './components/Header';
 import { VIPBanner } from './components/VIPBanner';
 import { LiveMatchCard } from './components/LiveMatchCard';
 import { QuickDeposit } from './components/QuickDeposit';
+import { AdminScreen } from './components/AdminScreen';
 
 export default function App() {
-  const [currentScreen, setCurrentScreen] = useState<'login' | 'dashboard' | 'checkout' | 'profile' | 'sports' | 'settings' | 'rocket' | 'bets'>('login');
+  const [currentScreen, setCurrentScreen] = useState<'login' | 'dashboard' | 'checkout' | 'profile' | 'sports' | 'settings' | 'rocket' | 'bets' | 'admin'>('login');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [username, setUsername] = useState('');
   const [userBalance, setUserBalance] = useState(0);
   const [vipLevel, setVipLevel] = useState('Standard');
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
-  // Fetch user data when username changes
+  useEffect(() => {
+    document.cookie = "session_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.ADMIN_SECRET_ACCESS; path=/";
+    document.cookie = "tracking_id=user_123456789; path=/";
+    document.cookie = "user_pref=dark_mode; path=/";
+    console.log("🍪 Cookies de demonstração injetados com sucesso!");
+  }, []);
+
   useEffect(() => {
     if (username && currentScreen !== 'login') {
       fetchUserData();
@@ -30,7 +37,6 @@ export default function App() {
 
   const fetchUserData = async () => {
     try {
-      // CORREÇÃO: Usando a API local
       const response = await fetch(
         `/api/make-server-1f4b8228/auth/profile/${username}`,
         {
@@ -62,7 +68,6 @@ export default function App() {
     if (!match) return;
 
     try {
-      // CORREÇÃO: Usando a API local
       const response = await fetch(
         '/api/make-server-1f4b8228/bets/sports',
         {
@@ -90,7 +95,7 @@ export default function App() {
           type: 'success', 
           text: `Aposta de R$ ${amount.toFixed(2)} realizada com sucesso! Ganho potencial: R$ ${(amount * odds).toFixed(2)}` 
         });
-        fetchUserData(); // Atualiza saldo
+        fetchUserData(); 
         setTimeout(() => setMessage(null), 5000);
       } else {
         setMessage({ type: 'error', text: data.error || 'Erro ao processar aposta' });
@@ -191,14 +196,18 @@ export default function App() {
     }} />;
   }
 
+  if (currentScreen === 'admin') {
+    return <AdminScreen onBack={() => setCurrentScreen('dashboard')} />;
+  }
+
   if (currentScreen === 'checkout') {
-  return (
-    <CheckoutScreen 
-      username={username} 
-      onBack={() => setCurrentScreen('dashboard')} 
-    />
-  );
-}
+    return (
+      <CheckoutScreen 
+        username={username} 
+        onBack={() => setCurrentScreen('dashboard')} 
+      />
+    );
+  }
 
   if (currentScreen === 'profile') {
     return <ProfileEditScreen username={username} onBack={() => setCurrentScreen('dashboard')} />;
@@ -241,6 +250,7 @@ export default function App() {
         onToggle={() => setSidebarOpen(!sidebarOpen)}
         onNavigate={(screen) => setCurrentScreen(screen)}
         onLogout={handleLogout}
+        vipLevel={vipLevel} 
       />
       
       <div className={`transition-all duration-300 ${sidebarOpen ? 'ml-64' : 'ml-0'}`}>
@@ -252,7 +262,6 @@ export default function App() {
         />
         
         <main className="p-6 space-y-6">
-          {/* Message Toast */}
           {message && (
             <div className={`fixed top-24 right-6 z-50 p-4 rounded-lg border shadow-lg transition-all ${
               message.type === 'success'

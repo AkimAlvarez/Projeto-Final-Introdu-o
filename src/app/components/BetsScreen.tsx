@@ -1,7 +1,6 @@
 "use client"
 import { useState, useEffect } from 'react';
 import { ArrowLeft, Trophy, Clock, DollarSign, TrendingUp, CheckCircle, XCircle } from 'lucide-react';
-// REMOVIDO: import { projectId, publicAnonKey } ...
 
 interface BetsScreenProps {
   username: string;
@@ -36,7 +35,6 @@ export function BetsScreen({ username, onBack }: BetsScreenProps) {
 
   const fetchBets = async () => {
     try {
-      // CORREÇÃO: Usando a API local
       const response = await fetch(
         `/api/make-server-1f4b8228/bets/history/${username}`,
         {
@@ -96,7 +94,6 @@ export function BetsScreen({ username, onBack }: BetsScreenProps) {
           Voltar ao Dashboard
         </button>
 
-        {/* Header */}
         <div className="flex items-center gap-3 mb-8">
           <Trophy className="w-8 h-8 text-[#00ff88]" />
           <div>
@@ -105,7 +102,6 @@ export function BetsScreen({ username, onBack }: BetsScreenProps) {
           </div>
         </div>
 
-        {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
           <div className="bg-[#0f1421] border border-gray-800 rounded-xl p-6">
             <div className="flex items-center justify-between mb-2">
@@ -144,7 +140,6 @@ export function BetsScreen({ username, onBack }: BetsScreenProps) {
           </div>
         </div>
 
-        {/* Filters */}
         <div className="flex items-center gap-3 mb-6">
           <button
             onClick={() => setFilter('all')}
@@ -188,7 +183,7 @@ export function BetsScreen({ username, onBack }: BetsScreenProps) {
           </button>
         </div>
 
-        {/* Bets List */}
+    
         <div className="space-y-4">
           {filteredBets.length === 0 ? (
             <div className="bg-[#0f1421] rounded-xl border border-gray-800 p-12 text-center">

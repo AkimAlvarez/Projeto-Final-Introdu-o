@@ -43,8 +43,6 @@ export function RocketGame({ username, balance, onBack, onBalanceUpdate }: Rocke
   }, []);
 
   const generateCrashPoint = () => {
-    // VULNERABILIDADE DE LÓGICA: O Client decide quando o foguete explode.
-    // Em um app real, isso viria do servidor criptografado.
     const random = Math.random();
     if (random < 0.3) return 1.0 + Math.random() * 1.0; 
     if (random < 0.6) return 2.0 + Math.random() * 1.0; 
@@ -72,7 +70,6 @@ export function RocketGame({ username, balance, onBack, onBalanceUpdate }: Rocke
     setMessage('');
 
     try {
-      // Apontando para a API local do Next.js
       const response = await fetch('/api/make-server-1f4b8228/bets/place', {
           method: 'POST',
           headers: {
@@ -94,7 +91,6 @@ export function RocketGame({ username, balance, onBack, onBalanceUpdate }: Rocke
         return;
       }
 
-      // Aposta aceita, inicia o jogo
       setCurrentBet(betAmount);
       setMultiplier(1.0);
       setIsFlying(true);
@@ -102,7 +98,6 @@ export function RocketGame({ username, balance, onBack, onBalanceUpdate }: Rocke
       setHasCashedOut(false);
       setTargetMultiplier(generateCrashPoint());
       
-      // Inicia o timer
       startTimeRef.current = Date.now();
       onBalanceUpdate(); 
       
@@ -119,7 +114,6 @@ export function RocketGame({ username, balance, onBack, onBalanceUpdate }: Rocke
     if (!startTimeRef.current) return;
 
     const elapsed = Date.now() - startTimeRef.current;
-    // Ajuste de velocidade do foguete visual (0.5x por segundo)
     const currentMultiplier = 1.0 + (elapsed / 1000) * 0.5; 
 
     setMultiplier(currentMultiplier);
@@ -157,9 +151,6 @@ export function RocketGame({ username, balance, onBack, onBalanceUpdate }: Rocke
     setHasCashedOut(true);
     setIsFlying(false);
     
-    // VULNERABILIDADE CRÍTICA PARA A AULA:
-    // O cálculo do prêmio é feito no frontend.
-    // Um atacante pode interceptar a requisição abaixo e mudar o 'amount' para R$ 1 milhão.
     const winAmount = currentBet * multiplier;
     const profit = winAmount - currentBet;
     setCashoutAmount(winAmount);
@@ -176,7 +167,7 @@ export function RocketGame({ username, balance, onBack, onBalanceUpdate }: Rocke
           },
           body: JSON.stringify({
             username,
-            amount: winAmount, // <--- PONTO DE ATAQUE
+            amount: winAmount, 
             multiplier: multiplier,
             betAmount: currentBet
           })
@@ -194,7 +185,7 @@ export function RocketGame({ username, balance, onBack, onBalanceUpdate }: Rocke
           betAmount: currentBet,
           profit: profit
         });
-        onBalanceUpdate(); // Atualiza saldo
+        onBalanceUpdate(); 
       } else {
         setMessage('Erro ao processar cash out');
       }
@@ -220,9 +211,7 @@ export function RocketGame({ username, balance, onBack, onBalanceUpdate }: Rocke
         </button>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Game Area */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Header */}
             <div className="flex items-center gap-3">
               <Rocket className="w-8 h-8 text-[#00ff88]" />
               <div>
@@ -231,7 +220,6 @@ export function RocketGame({ username, balance, onBack, onBalanceUpdate }: Rocke
               </div>
             </div>
 
-            {/* Game Display */}
             <div className="relative bg-gradient-to-br from-[#0f1421] to-[#1a1f2e] rounded-2xl border border-gray-800 p-8 overflow-hidden min-h-[400px] flex items-center justify-center">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,255,136,0.1),transparent_50%)]"></div>
               
@@ -287,7 +275,6 @@ export function RocketGame({ username, balance, onBack, onBalanceUpdate }: Rocke
               )}
             </div>
 
-            {/* Controls */}
             <div className="bg-[#0f1421] rounded-xl border border-gray-800 p-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
@@ -353,9 +340,7 @@ export function RocketGame({ username, balance, onBack, onBalanceUpdate }: Rocke
             </div>
           </div>
 
-          {/* Sidebar - History */}
           <div className="space-y-6">
-            {/* Current Bet Info */}
             {currentBet > 0 && (
               <div className="bg-[#0f1421] rounded-xl border border-gray-800 p-6">
                 <h3 className="text-lg mb-4 flex items-center gap-2">
@@ -379,7 +364,6 @@ export function RocketGame({ username, balance, onBack, onBalanceUpdate }: Rocke
               </div>
             )}
 
-            {/* History */}
             <div className="bg-[#0f1421] rounded-xl border border-gray-800 p-6">
               <h3 className="text-lg mb-4 flex items-center gap-2">
                 <Clock className="w-5 h-5 text-gray-400" />

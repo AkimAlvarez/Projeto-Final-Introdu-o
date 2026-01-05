@@ -1,10 +1,11 @@
-import { Home, Trophy, CreditCard, User as UserIcon, Settings, LogOut, Rocket, ListChecks } from 'lucide-react';
+import { Home, Trophy, CreditCard, User as UserIcon, Settings, LogOut, Rocket, ListChecks, ShieldAlert } from 'lucide-react';
 
 interface SidebarProps {
   isOpen: boolean;
   onToggle: () => void;
-  onNavigate?: (screen: 'dashboard' | 'checkout' | 'profile' | 'sports' | 'settings' | 'rocket' | 'bets') => void;
+  onNavigate?: (screen: 'dashboard' | 'checkout' | 'profile' | 'sports' | 'settings' | 'rocket' | 'bets' | 'admin') => void;
   onLogout?: () => void;
+  vipLevel?: string; 
 }
 
 const menuItems = [
@@ -21,7 +22,7 @@ const bottomItems = [
   { icon: LogOut, label: 'Sair', isLogout: true },
 ];
 
-export function Sidebar({ isOpen, onNavigate, onLogout }: SidebarProps) {
+export function Sidebar({ isOpen, onNavigate, onLogout, vipLevel }: SidebarProps) {
   if (!isOpen) return null;
 
   return (
@@ -64,6 +65,16 @@ export function Sidebar({ isOpen, onNavigate, onLogout }: SidebarProps) {
             )}
           </button>
         ))}
+
+        {vipLevel === 'Admin' && (
+          <button
+            onClick={() => onNavigate?.('admin')}
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all bg-red-900/20 text-red-500 border border-red-900/50 hover:bg-red-900/40 mt-4"
+          >
+            <ShieldAlert className="w-5 h-5" />
+            <span className="flex-1 text-left font-bold">Painel Admin</span>
+          </button>
+        )}
       </nav>
 
       <div className="p-4 border-t border-gray-800 space-y-1">

@@ -5,13 +5,11 @@ import { handle } from "hono/vercel";
 import * as kv from "./kv_store"; 
 import { createClient } from "@supabase/supabase-js";
 
-// Inicializa o Hono com o base path da API do Next.js
 const app = new Hono().basePath('/api');
 
-// Enable logger
+
 app.use('*', logger(console.log));
 
-// Enable CORS for all routes and methods
 app.use(
   "/*",
   cors({
@@ -23,12 +21,11 @@ app.use(
   }),
 );
 
-// Health check endpoint
 app.get("/make-server-1f4b8228/health", (c) => {
   return c.json({ status: "ok" });
 });
 
-// Register user endpoint
+
 app.post("/make-server-1f4b8228/auth/register", async (c) => {
   try {
     const { username, email, password, displayName } = await c.req.json();
@@ -76,7 +73,6 @@ app.post("/make-server-1f4b8228/auth/register", async (c) => {
   }
 });
 
-// Login endpoint 
 app.post("/make-server-1f4b8228/auth/login", async (c) => {
   try {
     const { username, password } = await c.req.json();
@@ -145,7 +141,6 @@ app.post("/make-server-1f4b8228/auth/login", async (c) => {
   }
 });
 
-// Get user profile
 app.get("/make-server-1f4b8228/auth/profile/:username", async (c) => {
   try {
     const username = c.req.param("username");
@@ -163,7 +158,6 @@ app.get("/make-server-1f4b8228/auth/profile/:username", async (c) => {
   }
 });
 
-// Update user profile
 app.post("/make-server-1f4b8228/profile/update", async (c) => {
   try {
     const { username, displayName, bio } = await c.req.json();
@@ -197,7 +191,7 @@ app.post("/make-server-1f4b8228/profile/update", async (c) => {
   }
 });
 
-// Get user settings
+
 app.get("/make-server-1f4b8228/settings/:username", async (c) => {
   try {
     const username = c.req.param("username");
@@ -217,7 +211,7 @@ app.get("/make-server-1f4b8228/settings/:username", async (c) => {
   }
 });
 
-// Update user settings
+
 app.post("/make-server-1f4b8228/settings/:username", async (c) => {
   try {
     const username = c.req.param("username");
@@ -234,7 +228,7 @@ app.post("/make-server-1f4b8228/settings/:username", async (c) => {
   }
 });
 
-// Place bet (Rocket Game)
+
 app.post("/make-server-1f4b8228/bets/place", async (c) => {
   try {
     const { username, amount, gameType } = await c.req.json();
@@ -257,7 +251,7 @@ app.post("/make-server-1f4b8228/bets/place", async (c) => {
   }
 });
 
-// Cash out bet
+
 app.post("/make-server-1f4b8228/bets/cashout", async (c) => {
   try {
     const { username, amount, multiplier, betAmount } = await c.req.json();
@@ -279,7 +273,6 @@ app.post("/make-server-1f4b8228/bets/cashout", async (c) => {
   }
 });
 
-// Place sports bet
 app.post("/make-server-1f4b8228/bets/sports", async (c) => {
   try {
     const { username, matchId, homeTeam, awayTeam, league, betType, odds, amount } = await c.req.json();
@@ -303,7 +296,7 @@ app.post("/make-server-1f4b8228/bets/sports", async (c) => {
   }
 });
 
-// Get bet history
+
 app.get("/make-server-1f4b8228/bets/history/:username", async (c) => {
   try {
     const username = c.req.param("username");
@@ -315,7 +308,48 @@ app.get("/make-server-1f4b8228/bets/history/:username", async (c) => {
   }
 });
 
-// --- ROTA DE DEPÓSITO VULNERÁVEL (ESSA É A QUE ESTAVA FALTANDO) ---
+app.get("/make-server-1f4b8228/admin/users", async (c) => {
+  try {
+    const users = await kv.getByPrefix("user:");
+    const validUsers = users.filter(u => u.username && u.email);
+    return c.json({ users: validUsers });
+  } catch (error) {
+    return c.json({ error: "Erro ao listar usuários" }, 500);
+  }
+});
+
+app.delete("/make-server-1f4b8228/admin/user/:username", async (c) => {
+  const username = c.req.param("username");
+  try {
+    const userData = await kv.get(`user:${username}`);
+    
+    if (userData) {
+      await kv.del(`user:${username}`);
+      if (userData.email) {
+        await kv.del(`email:${userData.email}`);
+      }
+    }
+    return c.json({ success: true });
+  } catch (error) {
+    return c.json({ error: "Erro ao deletar" }, 500);
+  }
+});
+
+app.post("/make-server-1f4b8228/admin/balance", async (c) => {
+  const { username, newBalance } = await c.req.json();
+  try {
+    const userData = await kv.get(`user:${username}`);
+    if (!userData) return c.json({ error: "User not found" }, 404);
+
+    const updated = { ...userData, balance: parseFloat(newBalance) };
+    await kv.set(`user:${username}`, updated);
+    
+    return c.json({ success: true });
+  } catch (error) {
+    return c.json({ error: "Erro ao atualizar" }, 500);
+  }
+});
+
 app.post("/make-server-1f4b8228/wallet/deposit", async (c) => {
   try {
     const { username, amount } = await c.req.json();
@@ -324,14 +358,12 @@ app.post("/make-server-1f4b8228/wallet/deposit", async (c) => {
       return c.json({ error: "Dados inválidos" }, 400);
     }
 
-    // Busca o usuário
     const userData = await kv.get(`user:${username.toLowerCase()}`);
     
     if (!userData) {
       return c.json({ error: "Usuário não encontrado" }, 404);
     }
 
-    // A VULNERABILIDADE: Adiciona saldo sem validar pagamento real
     const newBalance = (userData.balance || 0) + parseFloat(amount);
     
     const updatedUser = {
@@ -339,7 +371,6 @@ app.post("/make-server-1f4b8228/wallet/deposit", async (c) => {
       balance: newBalance
     };
 
-    // Salva o novo saldo no banco
     await kv.set(`user:${username.toLowerCase()}`, updatedUser);
 
     return c.json({

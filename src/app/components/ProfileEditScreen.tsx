@@ -1,7 +1,6 @@
 "use client"
 import { useState, useEffect } from 'react';
 import { ArrowLeft, User, Save, CheckCircle, AlertCircle } from 'lucide-react';
-// REMOVIDO: import { projectId, publicAnonKey } ...
 
 interface ProfileEditScreenProps {
   username: string;
@@ -23,7 +22,6 @@ export function ProfileEditScreen({ username, onBack }: ProfileEditScreenProps) 
 
   const fetchProfileData = async () => {
     try {
-      // CORREÇÃO: Usando a API local
       const response = await fetch(
         `/api/make-server-1f4b8228/auth/profile/${username}`,
         {
@@ -52,7 +50,6 @@ export function ProfileEditScreen({ username, onBack }: ProfileEditScreenProps) 
     setSaveMessage(null);
 
     try {
-      // CORREÇÃO: Usando a API local
       const response = await fetch(
         '/api/make-server-1f4b8228/profile/update',
         {
@@ -106,7 +103,6 @@ export function ProfileEditScreen({ username, onBack }: ProfileEditScreenProps) 
           Voltar ao Dashboard
         </button>
 
-        {/* Save Message */}
         {saveMessage && (
           <div className={`mb-6 p-4 rounded-lg border flex items-center gap-3 ${
             saveMessage.type === 'success'
@@ -125,7 +121,6 @@ export function ProfileEditScreen({ username, onBack }: ProfileEditScreenProps) 
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Edit Form */}
           <div className="bg-[#0f1421] rounded-xl border border-gray-800 p-6">
             <div className="flex items-center gap-3 mb-6">
               <User className="w-6 h-6 text-[#00ff88]" />
@@ -133,7 +128,6 @@ export function ProfileEditScreen({ username, onBack }: ProfileEditScreenProps) 
             </div>
 
             <form onSubmit={handleSave} className="space-y-6">
-              {/* Display Name */}
               <div>
                 <label className="block text-sm text-gray-300 mb-2">
                   Nome de Exibição
@@ -150,7 +144,6 @@ export function ProfileEditScreen({ username, onBack }: ProfileEditScreenProps) 
                 </p>
               </div>
 
-              {/* Bio / About Me */}
               <div>
                 <label className="block text-sm text-gray-300 mb-2">
                   Bio / Sobre Mim
@@ -167,7 +160,6 @@ export function ProfileEditScreen({ username, onBack }: ProfileEditScreenProps) 
                 </p>
               </div>
 
-              {/* Save Button */}
               <button
                 type="submit"
                 disabled={isSaving}
@@ -178,7 +170,6 @@ export function ProfileEditScreen({ username, onBack }: ProfileEditScreenProps) 
               </button>
             </form>
 
-            {/* Tips */}
             <div className="mt-6 p-4 bg-[#00ff88]/5 border border-[#00ff88]/20 rounded-lg">
               <p className="text-xs text-gray-400">
                 💡 <span className="text-gray-300">Dica:</span> Uma bio interessante ajuda outros apostadores a conhecerem você melhor!
@@ -186,16 +177,15 @@ export function ProfileEditScreen({ username, onBack }: ProfileEditScreenProps) 
             </div>
           </div>
 
-          {/* Public Profile Preview - VULNERÁVEL A XSS */}
           <div className="bg-[#0f1421] rounded-xl border border-gray-800 p-6">
             <h3 className="text-xl mb-2">Visualização Pública do Perfil</h3>
             <p className="text-sm text-gray-400 mb-6">
               Veja como outros usuários verão seu perfil
             </p>
 
-            {/* Profile Card Preview */}
+
             <div className="bg-[#0a0e1a] rounded-lg border border-gray-800 p-6">
-              {/* Avatar and Name */}
+
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-16 h-16 bg-gradient-to-br from-[#ffd700] to-[#ff8800] rounded-full flex items-center justify-center">
                   <User className="w-8 h-8 text-[#0a0e1a]" />
@@ -209,7 +199,7 @@ export function ProfileEditScreen({ username, onBack }: ProfileEditScreenProps) 
                 </div>
               </div>
 
-              {/* Bio Section - VULNERÁVEL: Renderiza HTML sem sanitização */}
+             
               <div className="mb-6">
                 <h5 className="text-sm text-gray-400 mb-2">Sobre</h5>
                 <div 
@@ -218,7 +208,7 @@ export function ProfileEditScreen({ username, onBack }: ProfileEditScreenProps) 
                 />
               </div>
 
-              {/* Stats */}
+              
               <div className="grid grid-cols-3 gap-4 pt-6 border-t border-gray-800">
                 <div className="text-center">
                   <p className="text-2xl text-[#00ff88] mb-1">234</p>
@@ -234,7 +224,6 @@ export function ProfileEditScreen({ username, onBack }: ProfileEditScreenProps) 
                 </div>
               </div>
 
-              {/* Activity */}
               <div className="mt-6 pt-6 border-t border-gray-800">
                 <h5 className="text-sm text-gray-400 mb-3">Atividade Recente</h5>
                 <div className="space-y-3">
@@ -254,7 +243,6 @@ export function ProfileEditScreen({ username, onBack }: ProfileEditScreenProps) 
               </div>
             </div>
 
-            {/* Warning */}
             <div className="mt-6 p-4 bg-yellow-500/5 border border-yellow-500/20 rounded-lg">
               <p className="text-xs text-yellow-400">
                 ⚠️ Esta é uma prévia em tempo real. As alterações serão salvas ao clicar no botão "Salvar Alterações".
@@ -263,7 +251,7 @@ export function ProfileEditScreen({ username, onBack }: ProfileEditScreenProps) 
           </div>
         </div>
 
-        {/* XSS Testing Guide (for educational purposes) */}
+
         <div className="mt-6 bg-[#0f1421] rounded-xl border border-gray-800 p-6">
           <h3 className="text-lg mb-3">💡 Dicas de Personalização</h3>
           <div className="space-y-2 text-sm text-gray-400">

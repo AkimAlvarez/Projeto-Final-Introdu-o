@@ -101,7 +101,6 @@ export function SportsScreen({ username, balance, onBack, onBalanceUpdate }: Spo
   const handleConfirmBet = async (amount: number) => {
     if (!selectedBet) return;
 
-    // VALIDANDO SALDO ANTES DE ENVIAR
     if (amount > balance) {
         setMessage({ type: 'error', text: 'Saldo insuficiente! Faça um depósito.' });
         setTimeout(() => setMessage(null), 3000);
@@ -110,7 +109,7 @@ export function SportsScreen({ username, balance, onBack, onBalanceUpdate }: Spo
 
     try {
       const response = await fetch(
-        '/api/make-server-1f4b8228/bets/sports', // Apontando para API Local
+        '/api/make-server-1f4b8228/bets/sports', 
         {
           method: 'POST',
           headers: {
@@ -136,7 +135,7 @@ export function SportsScreen({ username, balance, onBack, onBalanceUpdate }: Spo
           type: 'success', 
           text: `✅ Aposta de R$ ${amount.toFixed(2)} realizada! Ganho potencial: R$ ${(amount * selectedBet.odds).toFixed(2)}` 
         });
-        onBalanceUpdate(); // Atualiza o saldo no header
+        onBalanceUpdate(); 
         setTimeout(() => setMessage(null), 5000);
       } else {
         setMessage({ type: 'error', text: data.error || 'Erro ao processar aposta' });
@@ -163,7 +162,6 @@ export function SportsScreen({ username, balance, onBack, onBalanceUpdate }: Spo
           Voltar ao Dashboard
         </button>
 
-        {/* Message Toast */}
         {message && (
           <div className={`fixed top-24 right-6 z-50 p-4 rounded-lg border shadow-lg transition-all ${
             message.type === 'success'
@@ -174,7 +172,6 @@ export function SportsScreen({ username, balance, onBack, onBalanceUpdate }: Spo
           </div>
         )}
 
-        {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-4">
             <Trophy className="w-8 h-8 text-[#00ff88]" />
@@ -183,7 +180,6 @@ export function SportsScreen({ username, balance, onBack, onBalanceUpdate }: Spo
           <p className="text-gray-400">Explore todos os esportes e campeonatos disponíveis</p>
         </div>
 
-        {/* Search and Filter */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
@@ -201,7 +197,7 @@ export function SportsScreen({ username, balance, onBack, onBalanceUpdate }: Spo
           </button>
         </div>
 
-        {/* Sports Grid */}
+
         <div className="mb-8">
           <h2 className="text-xl mb-4">Modalidades Esportivas</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -229,7 +225,6 @@ export function SportsScreen({ username, balance, onBack, onBalanceUpdate }: Spo
           </div>
         </div>
 
-        {/* Upcoming Matches */}
         <div>
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl">
@@ -303,7 +298,6 @@ export function SportsScreen({ username, balance, onBack, onBalanceUpdate }: Spo
           </div>
         </div>
 
-        {/* Popular Leagues */}
         <div className="mt-8">
           <h2 className="text-xl mb-4">Ligas Populares</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -319,7 +313,6 @@ export function SportsScreen({ username, balance, onBack, onBalanceUpdate }: Spo
         </div>
       </div>
 
-      {/* Bet Modal */}
       {showBetModal && selectedBet && (
         <BetModal
           homeTeam={selectedBet.homeTeam}
